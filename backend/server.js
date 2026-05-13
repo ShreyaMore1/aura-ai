@@ -1,14 +1,20 @@
+require("dotenv").config();
+
 const express = require("express");
 const cors = require("cors");
 const axios = require("axios");
 
 const app = express();
 
+const OPENROUTER_API_KEY =
+  process.env.OPENROUTER_API_KEY;
+
 app.use(cors());
 app.use(express.json());
 
 app.post("/generate", async (req, res) => {
-  const { brand, platform, tone } = req.body;
+  const { brand, platform, tone } =
+    req.body;
 
   const prompt = `
 Generate a social media post for:
@@ -35,7 +41,7 @@ Also include hashtags.
       {
         headers: {
           Authorization:
-            "Bearer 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",
+            `Bearer ${OPENROUTER_API_KEY}`,
           "Content-Type":
             "application/json",
         },
@@ -47,7 +53,7 @@ Also include hashtags.
         response.data.choices[0].message.content,
     });
   } catch (error) {
-    console.log(error.response.data);
+    console.log(error.response?.data);
 
     res.status(500).json({
       error: "AI generation failed",
